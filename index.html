@@ -428,6 +428,33 @@ button { font-family: inherit; }
   transition: width 0.4s;
 }
 
+.objective {
+  background: #f6f8fd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+.objective p { margin: 0 0 6px; }
+.objective p:last-child { margin: 0; }
+.objective b { display: block; color: var(--navy); font-size: 13px; }
+.indicator-status { font-weight: 700; color: var(--muted); }
+.indicator-status.met { color: var(--green); }
+
+.sample-chat {
+  display: flex;
+  flex-direction: column;
+  background: #f9faff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.sample-chat .message { max-width: 90%; animation: none; }
+.sample-note { font-size: 13px; color: var(--muted); margin: 4px 0 8px; font-style: italic; }
+
 .missions {
   list-style: none;
   padding: 0;
@@ -787,8 +814,11 @@ ol.refs a { color: var(--blue); overflow-wrap: anywhere; }
   <nav class="site-nav" aria-label="Page sections">
     <a href="#practice">💬 Practise</a>
     <a href="#how">🤖 AI × Language learning</a>
+    <a href="#objectives">🎓 Objectives</a>
+    <a href="#example">👀 Example</a>
     <a href="#research">📚 Research</a>
     <a href="#teachers">🍎 For teachers</a>
+    <a href="#plan">🧪 Testing plan</a>
     <a href="#team" id="team-link" class="hidden">👥 Our team</a>
   </nav>
 </header>
@@ -875,6 +905,11 @@ ol.refs a { color: var(--blue); overflow-wrap: anywhere; }
 
   <aside>
     <section class="card">
+      <div id="objective-box" class="objective hidden">
+        <p><b>🎓 Learning objective</b><span id="objective-text"></span></p>
+        <p><b>✅ Success indicator</b><span id="indicator-text"></span></p>
+        <p class="indicator-status" id="indicator-status"></p>
+      </div>
       <h3>🎯 Missions</h3>
       <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
       <ul class="missions" id="missions">
@@ -971,6 +1006,81 @@ ol.refs a { color: var(--blue); overflow-wrap: anywhere; }
 </section>
 
 <!-- ============================================================
+     LEARNING OBJECTIVES & SUCCESS INDICATORS
+============================================================ -->
+<section class="card" id="objectives">
+  <h2>🎓 Learning objectives &amp; success indicators</h2>
+  <p class="section-intro">
+    Each situation has one clear objective (what learners can do afterwards) and one success
+    indicator (how we recognise they can do it). The website checks the indicator automatically
+    and shows it live in the 🎯 panel and in the progress report.
+  </p>
+  <div class="table-wrap">
+    <table class="research">
+      <thead><tr><th>Situation</th><th>After this conversation, learners can…</th><th>Success indicator (checked automatically)</th></tr></thead>
+      <tbody>
+        <tr><td>🍽️ Restaurant</td><td>Order a dish and a drink politely, then ask for the bill and pay.</td><td>Completes all 4 missions, uses a polite request (<i>je voudrais… / s'il vous plaît</i>), and uses no more than one tap-in answer.</td></tr>
+        <tr><td>👋 Introductions</td><td>Introduce yourself (name, origin, age, hobbies, family) and ask the other person a question.</td><td>Completes all 5 missions, gives their age with <i>avoir</i> (<i>j'ai 15 ans</i>) by the end, and asks at least one question back (<i>Et vous ?</i>).</td></tr>
+        <tr><td>🗺️ Directions</td><td>Ask where a place is, follow simple directions, choose how to get there and thank the person.</td><td>Completes all 4 missions using only their own sentences (no tap-in answers).</td></tr>
+        <tr><td>☀️ Daily routine</td><td>Describe a typical day in order, with times and reflexive verbs (<i>je me lève, je me couche</i>).</td><td>Completes all 5 missions, gives at least two times (7 h, 22 h…), and uses reflexive verbs correctly by the end.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>How we recognise progress over time:</b> students do the same situation twice and compare
+    their two progress reports. Progress means <b>fewer corrections</b>, <b>less help used</b>
+    (hints, nudges, tap-in answers) and the <b>success indicator met</b> on the second try.
+  </div>
+</section>
+
+<!-- ============================================================
+     A REAL EXAMPLE
+============================================================ -->
+<section class="card" id="example">
+  <h2>👀 What it looks like: one student, two minutes</h2>
+  <p class="section-intro">
+    A real conversation from the Restaurant situation (the partner's replies are exactly what the website produces).
+  </p>
+  <div class="info-grid two">
+    <div>
+      <div class="sample-chat" aria-label="Example conversation">
+      <div class="message bot"><span class="sender">AI Conversation Partner</span><span>Bonjour ! Bienvenue au restaurant. Qu&#x27;est-ce que vous désirez commander ?</span></div>
+      <div class="message student"><span class="sender">Student</span><span>je voudrais un pizza</span></div>
+      <div class="message bot"><span class="sender">AI Conversation Partner</span><span>Petite correction ! ✏️
+• Ce nom est féminin : on dit «&nbsp;une&nbsp;».
+→ «&nbsp;Je voudrais une pizza&nbsp;»
+
+Très bon choix ! Une pizza, c&#x27;est noté. 📝
+
+Qu&#x27;est-ce que vous voulez boire ?</span></div>
+      <div class="message hint"><span class="sender">💡 Hint</span><span>Vous êtes là ? 🙂 Vous pouvez commencer par : «&nbsp;Comme boisson, je prends…&nbsp;»
+(Need help? Try starting with the words above.)</span></div>
+      <div class="message student"><span class="sender">Student</span><span>comme boisson, je prends de l&#x27;eau</span></div>
+      <div class="message bot"><span class="sender">AI Conversation Partner</span><span>Excellent choix ! De l&#x27;eau, c&#x27;est noté. 📝
+
+Voulez-vous un dessert ? Nous avons de la glace, de la tarte et de la mousse au chocolat.</span></div>
+      <div class="message student"><span class="sender">Student</span><span>non merci</span></div>
+      <div class="message bot"><span class="sender">AI Conversation Partner</span><span>D&#x27;accord, pas de problème ! Voulez-vous l&#x27;addition ?</span></div>
+      <div class="message student"><span class="sender">Student</span><span>l&#x27;addition, s&#x27;il vous plaît</span></div>
+      <div class="message bot"><span class="sender">AI Conversation Partner</span><span>Bien sûr, voilà l&#x27;addition ! 🧾 Vous avez pris une pizza et de l&#x27;eau. Ça fait 15 euros. Vous payez par carte ou en espèces ?</span></div>
+      <div class="message student"><span class="sender">Student</span><span>je paie par carte</span></div>
+      <div class="message bot"><span class="sender">AI Conversation Partner</span><span>Parfait, merci ! Le paiement par carte est accepté. 💳 Voici votre reçu. Bonne journée et à bientôt ! 👋</span></div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>What happens, step by step</h3>
+      <ol class="lesson">
+        <li>The student makes a common mistake (<i>un pizza</i>). The partner corrects it in one line, explains why, and <b>keeps the conversation going</b>. The ✅ mission “Commander un plat” is ticked.</li>
+        <li>The student goes quiet for 20 seconds. A <b>gentle nudge</b> gives the first words of an answer; the student finishes the sentence themselves.</li>
+        <li>The partner <b>remembers the order</b> and builds the bill from it (pizza 12 € + eau 3 € = 15 €).</li>
+        <li>All 4 missions are complete. The student used <b>polite requests</b> and no tap-in answers, so the <b>success indicator is met</b> 🏅.</li>
+        <li>The student downloads the <b>progress report</b>: objective, indicator (met), every sentence, the correction <i>un → une pizza</i>, and a reflection to fill in.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      RESEARCH
 ============================================================ -->
 <section class="card" id="research">
@@ -1062,7 +1172,8 @@ ol.refs a { color: var(--blue); overflow-wrap: anywhere; }
     <div class="info">
       <h3>Assessment</h3>
       <p>
-        The progress report shows missions completed, every sentence the student wrote,
+        The progress report shows the learning objective, whether the success indicator was met,
+        how much help was used, missions completed, every sentence the student wrote,
         each correction and its reason, and a short self-reflection. Teachers can use it
         as evidence of learning or as a basis for feedback.
       </p>
@@ -1076,6 +1187,45 @@ ol.refs a { color: var(--blue); overflow-wrap: anywhere; }
       </ul>
     </div>
   </div>
+</section>
+
+<!-- ============================================================
+     IMPLEMENTATION & TESTING PLAN
+============================================================ -->
+<section class="card" id="plan">
+  <h2>🧪 Implementation &amp; testing plan</h2>
+  <p class="section-intro">
+    The website is already live on GitHub Pages and free to use. Testing moves from our own checks to real learners in four phases.
+  </p>
+  <div class="table-wrap">
+    <table class="research">
+      <thead><tr><th>Phase</th><th>What we do</th><th>What we measure</th></tr></thead>
+      <tbody>
+        <tr><td>1. Build &amp; self-test<br><small>✔ done</small></td>
+            <td>Automated tests run every situation from start to finish, all 54 tap-in answers, the nudges, the progress report and the phone layout.</td>
+            <td>Every mission can be completed; no errors; works on phone and laptop.</td></tr>
+        <tr><td>2. Peer pilot<br><small>weeks 1–2</small></td>
+            <td>5–8 classmates in Core French each complete two situations, twice. They hand in both progress reports and a 3-question survey.</td>
+            <td>Missions completed, corrections, help used, confidence (1–5), and every sentence the partner did not understand.</td></tr>
+        <tr><td>3. Improve<br><small>week 3</small></td>
+            <td>Add the sentences the partner misunderstood to its vocabulary, and fix anything testers found confusing.</td>
+            <td>Fewer “Pas compris” replies on the same sentences.</td></tr>
+        <tr><td>4. Classroom trial<br><small>week 4</small></td>
+            <td>With a teacher's permission, run the 30-minute lesson from the “For teachers” section with one class.</td>
+            <td>Attempt 1 vs attempt 2 for each student; teacher feedback.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:18px">Targets that would show the project works</h3>
+  <ul>
+    <li>At least <b>80%</b> of pilot students complete all missions in a situation.</li>
+    <li>Corrections per sentence <b>go down</b> from the first attempt to the second.</li>
+    <li>The partner understands at least <b>90%</b> of students' messages (fewer than 1 in 10 “Pas compris”).</li>
+    <li>Average confidence rating of <b>4 out of 5</b> or higher.</li>
+  </ul>
+  <p class="section-intro" style="margin-top:8px">
+    No personal data is collected: students hand in their own downloaded reports, and the website saves nothing.
+  </p>
 </section>
 
 <!-- ============================================================
@@ -1123,6 +1273,8 @@ const SCENARIOS = {
     name: "Restaurant",
     icon: "🍽️",
     desc: "Order food and drinks, then pay.",
+    objective: "Order a dish and a drink politely, then ask for the bill and pay.",
+    indicator: "Completes all 4 missions, uses a polite request (je voudrais… / s'il vous plaît), and uses no more than one tap-in answer.",
     greeting: "Bonjour ! Bienvenue au restaurant. Qu'est-ce que vous désirez commander ?",
     hint: { fr: "Je voudrais une pizza et de l'eau, s'il vous plaît.", en: "I would like a pizza and some water, please." },
     role: "You are a friendly waiter or waitress in a French restaurant. The student is a customer ordering food and drinks.",
@@ -1153,6 +1305,8 @@ const SCENARIOS = {
     name: "Introductions",
     icon: "👋",
     desc: "Meet someone new and talk about yourself.",
+    objective: "Introduce yourself (name, origin, age, hobbies, family) and ask the other person a question.",
+    indicator: "Completes all 5 missions, gives their age with avoir (j'ai 15 ans) by the end, and asks at least one question back (Et vous ?).",
     greeting: "Bonjour ! Je m'appelle Camille. Et vous, comment vous appelez-vous ?",
     hint: { fr: "Je m'appelle Sam. Je viens du Canada. J'ai 15 ans.", en: "My name is Sam. I'm from Canada. I'm 15 years old." },
     role: "You are Camille, a friendly 25-year-old from Montréal meeting the student for the first time. Chat about names, age, where they are from, family, hobbies and languages.",
@@ -1185,6 +1339,8 @@ const SCENARIOS = {
     name: "Asking for directions",
     icon: "🗺️",
     desc: "Find your way around a French town.",
+    objective: "Ask where a place is, follow simple directions, choose how to get there and thank the person.",
+    indicator: "Completes all 4 missions using only their own sentences (no tap-in answers).",
     greeting: "Bonjour ! Puis-je vous aider ? Cherchez-vous un endroit en ville ?",
     hint: { fr: "Excusez-moi, où est la gare, s'il vous plaît ?", en: "Excuse me, where is the train station, please?" },
     role: "You are a helpful local in a French town. The student is a tourist asking for directions. Invent a simple town (gare, pharmacie, musée, parc, boulangerie...) and give clear, consistent directions.",
@@ -1215,6 +1371,8 @@ const SCENARIOS = {
     name: "Daily routine",
     icon: "☀️",
     desc: "Describe your day from morning to night.",
+    objective: "Describe a typical day in order, with times and reflexive verbs (je me lève, je me couche).",
+    indicator: "Completes all 5 missions, gives at least two times (7 h, 22 h…), and uses reflexive verbs correctly by the end.",
     greeting: "Bonjour ! Parlons de votre journée. À quelle heure vous levez-vous le matin ?",
     hint: { fr: "Je me lève à 7 heures. Ensuite, je prends une douche.", en: "I get up at 7 o'clock. Then I take a shower." },
     role: "You are a friendly French-speaking pen pal. Chat about the student's daily routine: wake-up time, breakfast, school or work, meals, evenings and bedtime.",
@@ -1243,6 +1401,53 @@ const SCENARIOS = {
     ]
   }
 };
+
+/* ==================================================================
+   SUCCESS INDICATORS
+   Each check reads the conversation log and returns true when the
+   scenario's success indicator is met.
+================================================================== */
+
+function allMissionsDone() {
+  return missionsOf().every(m => state.done.has(m.id));
+}
+
+function lastMatching(regex) {
+  for (let i = state.log.length - 1; i >= 0; i--) {
+    if (regex.test(normalize(state.log[i].said))) return state.log[i];
+  }
+  return null;
+}
+
+function hasTip(entry, words) {
+  return entry && entry.result.tips.some(t => words.some(w => t.indexOf(w) !== -1));
+}
+
+const SUCCESS_CHECKS = {
+  restaurant: function() {
+    const polite = state.log.some(e => /voudrais|s'il vous pla|svp|je prends|j'aimerais/.test(normalize(e.said)));
+    return allMissionsDone() && polite && state.help.picked <= 1;
+  },
+  introduction: function() {
+    const lastAge = lastMatching(/\bans\b|\d/);
+    const ageOk = lastAge && !hasTip(lastAge, ["avoir : « J'ai ... ans »"]);
+    const askedBack = state.log.some(e => /\?|et vous|et toi/.test(e.said.toLowerCase()));
+    return allMissionsDone() && !!ageOk && askedBack;
+  },
+  directions: function() {
+    return allMissionsDone() && state.help.picked === 0;
+  },
+  routine: function() {
+    const times = state.log.filter(e => /\d{1,2}\s*(h|heure|:)/.test(normalize(e.said))).length;
+    const lastReflexive = lastMatching(/leve|couche|reveille|douche|habille/);
+    const reflexiveOk = !hasTip(lastReflexive, ["pronominal"]);
+    return allMissionsDone() && times >= 2 && reflexiveOk;
+  }
+};
+
+function indicatorMet() {
+  return currentScenario ? SUCCESS_CHECKS[currentScenario]() : false;
+}
 
 /* ==================================================================
    STATE
@@ -1274,6 +1479,7 @@ function resetState() {
   state.misses = 0;      // messages in a row the partner did not understand
   state.streak = 0;      // perfect sentences in a row
   state.log = [];        // every sentence + its corrections, for the report
+  state.help = { hints: 0, nudges: 0, choicesShown: 0, picked: 0 };
   state.started = new Date();
 }
 
@@ -1399,7 +1605,8 @@ function addMessage(message, sender) {
   label.appendChild(document.createTextNode(names[sender] || "AI Conversation Partner"));
 
   const content = document.createElement("span");
-  content.textContent = message;
+  // Keep « and » attached to their words (French spacing).
+  content.textContent = message.replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»");
 
   if (sender === "bot" && canSpeak) {
     const listen = document.createElement("button");
@@ -1493,6 +1700,20 @@ function renderPanel() {
     missionsEl.appendChild(li);
   });
 
+  const box = document.getElementById("objective-box");
+  if (currentScenario) {
+    const sc = SCENARIOS[currentScenario];
+    box.classList.remove("hidden");
+    document.getElementById("objective-text").textContent = sc.objective;
+    document.getElementById("indicator-text").textContent = sc.indicator;
+    const st = document.getElementById("indicator-status");
+    const met = indicatorMet();
+    st.textContent = met ? "🏅 Indicator met!" : "⏳ Not met yet. Keep going!";
+    st.classList.toggle("met", met);
+  } else {
+    box.classList.add("hidden");
+  }
+
   const total = missions.length;
   const done = missions.filter(m => state.done.has(m.id)).length;
   progressBar.style.width = total ? (done / total * 100) + "%" : "0";
@@ -1556,7 +1777,10 @@ function checkCompletion() {
     addMessage(
       "Bravo ! 🎉 Vous avez terminé toutes les missions !\n" +
       "(Well done! You completed every mission.)\n\n" +
-      "Messages : " + state.messages + " · Corrections : " + state.corrections + " · ⭐ " + state.points + " points\n\n" +
+      "Messages : " + state.messages + " · Corrections : " + state.corrections + " · ⭐ " + state.points + " points\n" +
+      (indicatorMet()
+        ? "🏅 Indicateur de réussite atteint ! (Success indicator met.)\n\n"
+        : "Pour atteindre l'indicateur de réussite, réessayez : " + SCENARIOS[currentScenario].indicator + "\n\n") +
       (left.length
         ? "Essayez maintenant : " + left.map(k => SCENARIOS[k].icon + " " + SCENARIOS[k].name).join(", ") + "."
         : "Vous avez terminé les quatre conversations. Félicitations ! 🏆"),
@@ -2660,6 +2884,7 @@ function showChoices(intro) {
 
   const list = document.createElement("div");
   list.className = "choices";
+  state.help.choicesShown++;
 
   m.examples.forEach(function(example) {
     const b = document.createElement("button");
@@ -2667,6 +2892,7 @@ function showChoices(intro) {
     b.className = "choice";
     b.textContent = example;
     b.addEventListener("click", function() {
+      if (!list.querySelector(".picked")) state.help.picked++;
       list.querySelectorAll(".choice").forEach(c => c.classList.remove("picked"));
       b.classList.add("picked");
       input.value = example;
@@ -2711,6 +2937,7 @@ function onIdle() {
   idleLevel++;
 
   if (idleLevel === 1) {
+    state.help.nudges++;
     addMessage(
       pick(["Vous êtes là ? 🙂", "Prenez votre temps ! 🙂", "Pas de stress ! 🙂"]) +
       " Vous pouvez commencer par : « " + m.chip.trim() + "… »\n" +
@@ -2976,6 +3203,7 @@ document.getElementById("hint-button").addEventListener("click", function() {
   }
   const s = SCENARIOS[currentScenario];
   const m = nextMission();
+  state.help.hints++;
   addMessage(
     (m ? "Mission : " + m.label + " (" + m.en + ")\nCommencez par : « " + m.chip.trim() + "… »\n\n" : "") +
     "Exemple : « " + s.hint.fr + " »\n(" + s.hint.en + ")" +
@@ -3003,6 +3231,10 @@ function buildReport() {
   out.push("Student name: ______________________    Date: " + date);
   out.push("Situation: " + s.icon + " " + s.name + "    Time spent: about " + minutes + " min");
   out.push("");
+  out.push("LEARNING OBJECTIVE: " + s.objective);
+  out.push("SUCCESS INDICATOR: " + s.indicator);
+  out.push("  → " + (indicatorMet() ? "MET 🏅" : "NOT MET YET"));
+  out.push("");
   out.push("MISSIONS: " + done + "/" + missions.length + (done === missions.length ? "  🏆 All complete!" : ""));
   missions.forEach(m => out.push("  " + (state.done.has(m.id) ? "[✔]" : "[ ]") + " " + m.label + " (" + m.en + ")"));
   out.push("");
@@ -3011,6 +3243,8 @@ function buildReport() {
   out.push("  Perfect sentences: " + state.log.filter(e => e.result.kind === "ok" && !e.result.corrections).length);
   out.push("  Corrections: " + state.corrections);
   out.push("  Points: " + state.points + " ⭐");
+  out.push("  Help used: " + state.help.hints + " hint(s), " + state.help.nudges + " nudge(s), " +
+    state.help.choicesShown + " set(s) of choices shown, " + state.help.picked + " tap-in answer(s) used");
   out.push("");
   out.push("MY SENTENCES");
   if (!state.log.length) out.push("  (No sentences yet.)");
